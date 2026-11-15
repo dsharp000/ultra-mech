@@ -118,7 +118,7 @@
     padding: 9px 16px; font: 600 .78rem/1 "Barlow", sans-serif; letter-spacing: .14em; text-transform: uppercase; cursor: pointer;
   }
   .tab[aria-pressed="true"], .tab:hover { color: var(--text); border-color: var(--gold); }
-  .range { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  .range { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .model {
     position: relative; background: var(--panel); border: 1px solid var(--line);
     display: flex; flex-direction: column; cursor: pointer; text-align: left; color: inherit; font: inherit;
@@ -361,7 +361,7 @@
   <div class="wrap">
     <div class="head reveal">
       <div>
-        <span class="mono eyebrow">Five frames. One standard.</span>
+        <span class="mono eyebrow">Six frames. One standard.</span>
         <h2>The fleet lineup.</h2>
       </div>
       <p>Choose the chassis for your theatre of operations. Select any model for the full spec sheet.</p>
@@ -578,6 +578,9 @@
     { id: "um12", code: "UM-12", name: "Velox", cls: "High-Speed Recon", group: "light", accent: "#f0a43a",
       desc: "Light scout with rear thrusters, agile digitigrade legs and a compact rapid-fire SMG.",
       specs: { Class: "Light Scout", Role: "High-speed recon", Armor: "Light composite", Weapons: "Compact rapid-fire SMG", Signature: "Rear thrusters", Speed: "Maximum" } },
+    { id: "um15", code: "UM-15", name: "Viper", cls: "High-Speed Skirmisher", group: "light", accent: "#3ddc6e",
+      desc: "Strikes from above. Glowing flight wings, a high-energy scorpion tail, dagger hands and twin spike injectors.",
+      specs: { Class: "High-Speed Skirmisher", Role: "Aerial assault", Armor: "Light Obsidian & Crystalline Alloy", Weapons: "Scorpion tail, dagger hands, spike injectors, needle blades", Signature: "Trans-green optical dome", Power: "SoulCore BlueSpark (Aero-Grade)", Systems: "Thruster Pack Active" } },
     { id: "um18", code: "UM-18", name: "Sentinel", cls: "Long-Range Sniper", group: "light", accent: "#4fc3f7",
       desc: "Sees first, strikes first. Advanced optics, active stealth plating and a precision cannon.",
       specs: { Class: "Recon / Sniper", Role: "Long-range overwatch", Armor: "Active stealth plating", Weapons: "High-caliber precision cannon", Signature: "Advanced optics sensor crest", Power: "SoulCore BlueSpark", Range: "Extreme" } },
@@ -588,7 +591,7 @@
       desc: "Super-heavy shoulder artillery, a rotary cannon arm and an oversized SoulCore.",
       specs: { Class: "Ultra-Heavy Titan", Role: "Artillery support", Armor: "Multi-layer composite", Weapons: "Shoulder artillery + rotary cannon", Signature: "Hydraulic anchors", Power: "Oversized SoulCore", Firepower: "Artillery grade" } }
   ];
-  var FILES = { um34: "um34-gold-crown", um12: "um12-velox", um18: "um18-sentinel", um22: "um22-barricade", um40: "um40-dreadnought" };
+  var FILES = { um34: "um34-gold-crown", um12: "um12-velox", um15: "um15-viper", um18: "um18-sentinel", um22: "um22-barricade", um40: "um40-dreadnought" };
 
   var WEAPONS = [
     { n: "Giant Crossbow", d: "Siege-scale launcher for heavy bolts." },

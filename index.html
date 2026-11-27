@@ -118,7 +118,7 @@
     padding: 9px 16px; font: 600 .78rem/1 "Barlow", sans-serif; letter-spacing: .14em; text-transform: uppercase; cursor: pointer;
   }
   .tab[aria-pressed="true"], .tab:hover { color: var(--text); border-color: var(--gold); }
-  .range { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .range { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .model {
     position: relative; background: var(--panel); border: 1px solid var(--line);
     display: flex; flex-direction: column; cursor: pointer; text-align: left; color: inherit; font: inherit;
@@ -270,6 +270,11 @@
   .viewer dt { color: var(--dim); font-size: .7rem; }
   .viewer dd { font-weight: 600; }
   .viewer .close { margin-top: auto; align-self: flex-start; }
+  .vproto { display: flex; gap: 14px; align-items: center; margin: 0 0 22px; padding: 10px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); text-align: left; cursor: pointer; font: inherit; }
+  .vproto:hover { border-color: var(--gold); }
+  .vproto[hidden] { display: none; }
+  .viewer .vproto img { width: 72px; height: 72px; max-height: none; object-fit: cover; flex: none; }
+  .vproto span { font-size: .68rem; line-height: 1.5; }
   .x { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; background: rgba(0,0,0,.6); border: 1px solid var(--line); color: var(--text); font-size: 1.3rem; cursor: pointer; }
 
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
@@ -361,7 +366,7 @@
   <div class="wrap">
     <div class="head reveal">
       <div>
-        <span class="mono eyebrow">Six frames. One standard.</span>
+        <span class="mono eyebrow">Seven frames. One standard.</span>
         <h2>The fleet lineup.</h2>
       </div>
       <p>Choose the chassis for your theatre of operations. Select any model for the full spec sheet.</p>
@@ -564,6 +569,7 @@
       <h3 id="vName"></h3>
       <p id="vDesc"></p>
       <dl id="vSpecs"></dl>
+      <button class="vproto" id="vProto" hidden><img alt=""><span class="mono" id="vProtoCap"></span></button>
       <button class="btn ghost sm close" id="vClose">Close</button>
     </div>
   </div>
@@ -587,11 +593,15 @@
     { id: "um22", code: "UM-22", name: "Barricade", cls: "Heavy Defensive Class", group: "heavy", accent: "#e8873a",
       desc: "Glowing defensive shield matrix, an energy-wheel cutting saw, a flame emitter and a door breaker on heavy hydraulic legs.",
       specs: { Class: "Heavy Defensive", Role: "Active defense", Armor: "Reinforced Obsidian & Gold Alloy", Weapons: "Energy wheel & cutting saw, flame emitter, door breaker", Signature: "Orange sensor dome", Power: "SoulCore BlueSpark", Systems: "Shield Matrix Active" } },
+    { id: "um26", code: "UM-26", name: "Gradon", cls: "Winged Dragoon", group: "heavy", accent: "#b07cff",
+      desc: "Wings of steel. Bladed energy-vein wings, a flame-forged horn crest, a thunder gold fist and a prism blast gauntlet.",
+      specs: { Class: "Winged Dragoon", Role: "Aerial shock assault", Armor: "Battle-Steel & Prism Crystal", Weapons: "Thunder gold fist, prism blast gauntlet", Signature: "Flame-forged horn crest", Power: "SoulCore BlueSpark", Systems: "Wing Array Active" },
+      proto: "View the original brick build" },
     { id: "um40", code: "UM-40", name: "Dreadnought", cls: "Ultra-Heavy Titan", group: "heavy", accent: "#ff6a4d",
       desc: "Super-heavy shoulder artillery, a rotary cannon arm and an oversized SoulCore.",
       specs: { Class: "Ultra-Heavy Titan", Role: "Artillery support", Armor: "Multi-layer composite", Weapons: "Shoulder artillery + rotary cannon", Signature: "Hydraulic anchors", Power: "Oversized SoulCore", Firepower: "Artillery grade" } }
   ];
-  var FILES = { um34: "um34-gold-crown", um12: "um12-velox", um15: "um15-viper", um18: "um18-sentinel", um22: "um22-barricade", um40: "um40-dreadnought" };
+  var FILES = { um34: "um34-gold-crown", um12: "um12-velox", um15: "um15-viper", um18: "um18-sentinel", um22: "um22-barricade", um26: "um26-gradon", um40: "um40-dreadnought" };
 
   var WEAPONS = [
     { n: "Giant Crossbow", d: "Siege-scale launcher for heavy bolts." },
@@ -700,8 +710,17 @@
 
   // poster viewer
   var dlg = document.getElementById("viewer");
+  var vProto = document.getElementById("vProto"), vPoster = null;
+  vProto.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var img = document.getElementById("vImg"), th = vProto.querySelector("img");
+    var a = img.src, aAlt = img.alt;
+    img.src = th.src; img.alt = th.alt; th.src = a; th.alt = aAlt;
+    document.getElementById("vProtoCap").textContent = th.src === vPoster ? "View the spec poster" : vProto.dataset.cap;
+  });
   function openModel(id) {
     var img = document.getElementById("vImg");
+    vProto.hidden = true;
     if (id === "p0") {
       img.src = "img/um34-p0-prototype.jpg"; img.alt = "Prototype UM-34-P0";
       document.getElementById("vCls").textContent = "From the workbench";
@@ -723,6 +742,14 @@
       document.getElementById("vSpecs").innerHTML = Object.keys(m.specs).map(function (k) {
         return '<div><dt class="mono">' + k + '</dt><dd>' + esc(m.specs[k]) + '</dd></div>';
       }).join("");
+      if (m.proto) {
+        var th = vProto.querySelector("img");
+        th.src = "img/" + FILES[id] + "-prototype.jpg"; th.alt = m.code + " " + m.name + " prototype";
+        vPoster = img.src;
+        vProto.dataset.cap = "Prototype · " + m.proto;
+        document.getElementById("vProtoCap").textContent = vProto.dataset.cap;
+        vProto.hidden = false;
+      }
     }
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
   }

@@ -118,7 +118,7 @@
     padding: 9px 16px; font: 600 .78rem/1 "Barlow", sans-serif; letter-spacing: .14em; text-transform: uppercase; cursor: pointer;
   }
   .tab[aria-pressed="true"], .tab:hover { color: var(--text); border-color: var(--gold); }
-  .range { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .range { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .model {
     position: relative; background: var(--panel); border: 1px solid var(--line);
     display: flex; flex-direction: column; cursor: pointer; text-align: left; color: inherit; font: inherit;
@@ -365,7 +365,7 @@
   <div class="wrap">
     <div class="head reveal">
       <div>
-        <span class="mono eyebrow">Six frames. One standard.</span>
+        <span class="mono eyebrow">Seven frames. One standard.</span>
         <h2>The fleet lineup.</h2>
       </div>
       <p>Choose the chassis for your theatre of operations. Select any model for the full spec sheet.</p>
@@ -589,6 +589,10 @@
     { id: "um22", code: "UM-22", name: "Barricade", cls: "Heavy Defensive Class", group: "heavy", accent: "#e8873a",
       desc: "Glowing defensive shield matrix, an energy-wheel cutting saw, a flame emitter and a door breaker on heavy hydraulic legs.",
       specs: { Class: "Heavy Defensive", Role: "Active defense", Armor: "Reinforced Obsidian & Gold Alloy", Weapons: "Energy wheel & cutting saw, flame emitter, door breaker", Signature: "Orange sensor dome", Power: "SoulCore BlueSpark", Systems: "Shield Matrix Active" } },
+    { id: "um28", code: "UM-28", name: "Blaze", cls: "Thermal Assault", group: "heavy", accent: "#ff7a2a",
+      desc: "Burn through the line. Dual blades, one dark-forged iron and one molten lava, with lava plates across a hardened bone-structure chest.",
+      specs: { Class: "Thermal Assault", Role: "Frontline breakthrough", Armor: "Reinforced Obsidian & Molten Alloys", Weapons: "Dark forged iron blade, molten lava thermal blade", Signature: "Lava plates / multi-layered thermal armor", Power: "SoulCore BlueSpark", Systems: "Thermal Matrix Active" },
+      proto: "View the original brick build" },
     { id: "em2", code: "EM-2", name: "Gradon", cls: "Elemental Mech // Winged Dragoon", group: "heavy", accent: "#b07cff",
       desc: "Wings of steel. Bladed energy-vein wings, a flame-forged horn crest, a thunder gold fist and a prism blast gauntlet.",
       specs: { Class: "Elemental Mech", Role: "Aerial shock assault", Armor: "Battle-Steel & Prism Crystal", Weapons: "Thunder gold fist, prism blast gauntlet", Signature: "Flame-forged horn crest", Power: "SoulCore BlueSpark", Systems: "Wing Array Active" },
@@ -597,7 +601,7 @@
       desc: "Super-heavy shoulder artillery, a rotary cannon arm and an oversized SoulCore.",
       specs: { Class: "Ultra-Heavy Titan", Role: "Artillery support", Armor: "Multi-layer composite", Weapons: "Shoulder artillery + rotary cannon", Signature: "Hydraulic anchors", Power: "Oversized SoulCore", Firepower: "Artillery grade" } }
   ];
-  var FILES = { um34: "um34-gold-crown", um15: "um15-viper", um18: "um18-sentinel", um22: "um22-barricade", em2: "em2-gradon", um40: "um40-dreadnought" };
+  var FILES = { um34: "um34-gold-crown", um15: "um15-viper", um18: "um18-sentinel", um22: "um22-barricade", um28: "um28-blaze", em2: "em2-gradon", um40: "um40-dreadnought" };
 
   var WEAPONS = [
     { n: "Giant Crossbow", d: "Siege-scale launcher for heavy bolts." },

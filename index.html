@@ -94,7 +94,7 @@
       linear-gradient(90deg, rgba(11,13,16,.97) 0%, rgba(11,13,16,.88) 32%, rgba(11,13,16,.35) 52%, rgba(11,13,16,0) 70%),
       linear-gradient(0deg, var(--bg) 0%, rgba(11,13,16,0) 35%);
   }
-  .hero .wrap { position: relative; z-index: 1; width: 100%; padding-bottom: clamp(56px, 9vh, 110px); }
+  .hero .wrap { position: relative; z-index: 1; width: 100%; padding-top: 112px; padding-bottom: clamp(56px, 9vh, 110px); }
   .hero h1 { font-size: clamp(3.2rem, 9vw, 7.6rem); letter-spacing: -.02em; }
   .hero h1 em { font-style: normal; color: var(--gold); }
   .crown { display: block; width: clamp(48px, 6vw, 76px); margin-bottom: 10px; }
@@ -144,6 +144,11 @@
   .model p { color: var(--muted); font-size: .95rem; margin: 10px 0 18px; flex: 1; }
   .model .more { font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--text); }
   .model .more span { color: var(--accent); }
+  .now { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; padding: 8px 16px 8px 12px;
+    color: var(--gold); background: rgba(11,13,16,.6); border: 1px solid var(--gold); backdrop-filter: blur(4px); font-size: .74rem; }
+  .now i { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 0 rgba(224,177,74,.7); animation: pulse 1.8s ease-out infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(224,177,74,0); } 100% { box-shadow: 0 0 0 0 rgba(224,177,74,0); } }
+  .flag.feat { background: #b07cff; color: #fff; }
   .flag { position: absolute; top: 12px; left: 12px; z-index: 1; background: var(--gold); color: #14100a; padding: 4px 10px; font-size: .66rem; }
 
   /* ---------- flagship ---------- */
@@ -348,6 +353,7 @@
 <header class="hero" id="top">
   <img src="img/hero-em2.jpg" alt="The EM-2 Gradon in battle, wings spread, gold fist crackling with lightning">
   <div class="wrap">
+    <span class="now mono"><i aria-hidden="true"></i>Currently featuring</span>
     <span class="mono eyebrow">Elemental Mech // Winged Dragoon</span>
     <h1>EM-2 <em>GRADON</em></h1>
     <div class="edition">ELEMENTAL MECH 2</div>
@@ -617,7 +623,7 @@
       desc: "Burn through the line. Dual blades, one dark-forged iron and one molten lava, with lava plates across a hardened bone-structure chest.",
       specs: { Class: "Thermal Assault", Role: "Frontline breakthrough", Armor: "Reinforced Obsidian & Molten Alloys", Weapons: "Dark forged iron blade, molten lava thermal blade", Signature: "Lava plates / multi-layered thermal armor", Power: "SoulCore BlueSpark", Systems: "Thermal Matrix Active" },
       proto: "View the original brick build" },
-    { id: "em2", code: "EM-2", name: "Gradon", cls: "Elemental Mech // Winged Dragoon", group: "heavy", accent: "#b07cff",
+    { id: "em2", code: "EM-2", name: "Gradon", cls: "Elemental Mech // Winged Dragoon", group: "heavy", accent: "#b07cff", featured: true,
       desc: "Wings of steel. Bladed energy-vein wings, a flame-forged horn crest, a thunder gold fist and a prism blast gauntlet.",
       specs: { Class: "Elemental Mech", Role: "Aerial shock assault", Armor: "Battle-Steel & Prism Crystal", Weapons: "Thunder gold fist, prism blast gauntlet", Signature: "Flame-forged horn crest", Power: "SoulCore BlueSpark", Systems: "Wing Array Active" },
       proto: "View the original brick build" },
@@ -657,7 +663,7 @@
   // model range
   document.getElementById("range").innerHTML = MODELS.map(function (m) {
     return '<button class="model reveal" data-model="' + m.id + '" data-group="' + m.group + '" style="--accent:' + m.accent + '">' +
-      (m.flagship ? '<span class="flag mono">Flagship</span>' : '') +
+      (m.flagship ? '<span class="flag mono">Flagship</span>' : '') + (m.featured ? '<span class="flag feat mono">Now featuring</span>' : '') +
       '<div class="pic"><img loading="lazy" src="img/' + FILES[m.id] + '-card.jpg" alt="' + esc(m.code + ' ' + m.name) + '"></div>' +
       '<div class="body"><span class="mono cls">' + esc(m.cls) + '</span><span class="code">' + m.code + '</span><h3>' + esc(m.name) + '</h3>' +
       '<p>' + esc(m.desc) + '</p><span class="more">Spec sheet <span>→</span></span></div></button>';

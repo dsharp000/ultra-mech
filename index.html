@@ -114,6 +114,9 @@
   .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: clamp(36px, 5vw, 60px); }
   .head h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
   .head p { color: var(--muted); max-width: 42ch; }
+  .film { aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); border-top: 3px solid var(--gold); }
+  .film video { display: block; width: 100%; height: 100%; background: #000; }
+  #film + #models { padding-top: 0; }
 
   /* ---------- model range ---------- */
   #models { background: var(--bg); }
@@ -332,6 +335,7 @@
     <b>ULTRA<span>MECH</span></b>
   </a>
   <ul>
+    <li><a href="#film">Film</a></li>
     <li><a href="#models">Models</a></li>
     <li><a href="#flagship">The 34</a></li>
     <li><a href="#build">Build</a></li>
@@ -360,6 +364,23 @@
     </div>
   </div>
 </header>
+
+<section id="film">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <span class="mono eyebrow">UltraMech Industries // The commercial</span>
+        <h2>See it in action.</h2>
+      </div>
+      <p>Thirty seconds inside the hangar with the UM-34 Gold Crown. Turn the sound up.</p>
+    </div>
+    <div class="film reveal">
+      <video controls playsinline preload="metadata" poster="img/commercial-poster.jpg" aria-label="UltraMech commercial featuring the UM-34 Gold Crown">
+        <source src="video/ultramech-commercial.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
 
 <section id="models">
   <div class="wrap">
